@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeScope — Live Charts &amp; AI Analysis (Python)</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='12' width='5' height='14' rx='1' fill='%2326a69a'/%3E%3Crect x='13' y='6' width='5' height='20' rx='1' fill='%23ef5350'/%3E%3Crect x='22' y='10' width='5' height='16' rx='1' fill='%2326a69a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">▄▀▄</span> TradeScope <span class="py-tag">Python</span></div>
+        <form class="symbol-form" id="symbolForm">
+          <input class="symbol-input" id="symbolInput" placeholder="Symbol, e.g. BTCUSDT" spellcheck="false" />
+        </form>
+        <div class="price-block" id="priceBlock">
+          <span class="price" id="price">—</span>
+          <span class="change" id="change"></span>
+        </div>
+        <div class="mini-stats">
+          <span>24h H <b id="high">—</b></span>
+          <span>24h L <b id="low">—</b></span>
+          <span>24h Vol <b id="vol">—</b></span>
+        </div>
+        <div class="interval-bar" id="intervalBar"></div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="notifBtn" title="Browser notifications">🔔</button>
+          <button class="icon-btn on" id="soundBtn" title="Alert sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="left-col">
+          <aside class="watchlist">
+            <div class="panel-title">Watchlist <button class="add-btn" id="watchAdd" title="Add symbol">+</button></div>
+            <div class="watch-rows" id="watchRows"></div>
+          </aside>
+          <div class="alerts-panel">
+            <div class="panel-title">Alerts <span class="count-badge" id="armedCount">0 armed</span>
+              <button class="add-btn" id="alertToggle" title="New alert">+</button>
+            </div>
+            <div class="alert-form" id="alertForm" hidden>
+              <input class="alert-symbol" id="alertSymbol" spellcheck="false" />
+              <select id="alertType"></select>
+              <input class="alert-value" id="alertValue" type="number" step="any" placeholder="Price" />
+              <div class="quick-price">
+                <button type="button" id="useCurrent">use current</button>
+                <span id="currentPrice">—</span>
+              </div>
+              <input class="alert-note" id="alertNote" placeholder="Note (optional)" />
+              <button class="primary-btn" id="alertSubmit">Arm alert</button>
+            </div>
+            <div class="alert-rows" id="alertRows"></div>
+            <button class="link-btn" id="clearTriggered" hidden>clear triggered</button>
+          </div>
+        </div>
+
+        <main class="chart-col">
+          <div class="chart-toolbar">
+            <span class="chart-sym" id="chartSym">BTC/USDT · 1h</span>
+            <span class="badge on" id="emaToggle">EMA 20/50</span>
+            <span class="badge" id="bbToggle">Bollinger</span>
+            <div class="stat-strip">
+              <span class="stat">RSI(14) <b id="statRsi">—</b></span>
+              <span class="stat">MACD <b id="statMacd">—</b></span>
+              <span class="stat">EMA20 <b id="statEma20">—</b></span>
+              <span class="stat">EMA50 <b id="statEma50">—</b></span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart" id="chart"></div>
+            <div class="chart-overlay" id="chartOverlay" hidden></div>
+          </div>
+        </main>
+
+        <aside class="chat-panel">
+          <div class="panel-title"><span>🤖 AI Chart Analyst</span>
+            <button class="icon-btn small" id="chatSettingsBtn" title="Gemini API key settings">⚙</button>
+          </div>
+          <div class="chat-settings" id="chatSettings" hidden>
+            <div class="settings-hint" id="keyHint"></div>
+            <div class="settings-row">
+              <input type="password" id="keyInput" placeholder="Gemini API key (stored locally)" />
+              <button class="primary-btn" id="keySave">Save</button>
+            </div>
+          </div>
+          <div class="chat-scroll" id="chatScroll">
+            <div class="chat-empty">
+              <p>Ask anything about the current market, or hit <b>Analyze chart</b> to send the live chart + indicator snapshot for AI analysis.</p>
+              <div class="chat-suggestions">
+                <button data-q="What is the current trend and key levels?">What's the trend?</button>
+                <button data-q="Is this a good area to look for entries? What invalidates the setup?">Entry idea + invalidation</button>
+                <button id="suggestAnalyze">📸 Analyze my chart</button>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <button class="icon-btn small" id="analyzeBtn" title="Send chart screenshot + snapshot">📸</button>
+            <input id="chatInput" placeholder="Ask the analyst…" />
+            <button class="primary-btn" id="chatSend">Send</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="toasts" id="toasts"></div>
+    </div>
+
+    <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
